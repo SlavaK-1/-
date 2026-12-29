@@ -43,9 +43,9 @@ export default function TasksPage({ tasks, loading, error }) {
   }
 
   function handleNewVariant() {
-    const nextId = allTasks.length ? Math.max(...allTasks.map((t) => t.id)) + 1 : 101;
-    const variant = makeHeatTask(nextId);
-    setGeneratedTasks((prev) => [variant, ...prev]);
+  const nextId = allTasks.length ? Math.max(...allTasks.map((t) => t.id)) + 1 : 101;
+  const variant = makeHeatTask(nextId);
+  setGeneratedTasks((prev) => [...prev, variant]);
   }
 
   return (

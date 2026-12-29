@@ -3,8 +3,9 @@
 Автор: **Кривошеев Святослав**
 
 ## Опубликованная версия
-- **Рабочий сайт (HTTPS):** [https://vercel.app](https://vercel.app)
-
+- **Рабочий сайт (HTTPS):** https://fleet-cove-eopod9d.tmp.now/
+https://steady-valkyrie-0b5c24.netlify.app/
+https://react-pi-one-19.vercel.app/
 ## Описание проекта
 Интерактивное одностраничное веб-приложение (SPA) для подготовки и самопроверки учащихся 8 класса по разделу физики **«Тепловые явления»**, разработанное на базе **React**, **Vite** и **React Router**.
 
