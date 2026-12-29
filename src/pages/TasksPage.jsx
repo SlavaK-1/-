@@ -1,17 +1,14 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { filterTasks, makeHeatTask } from "../lib/tasks";
+import { filterTasks } from "../lib/tasks";
 import Filters from "../components/Filters";
 import TaskList from "../components/TaskList";
 import Panel from "../components/Panel";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 
-export default function TasksPage({ tasks, loading, error }) {
+export default function TasksPage({ tasks, loading, error, onNewVariant }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [generatedTasks, setGeneratedTasks] = useState([]);
-
-  const allTasks = useMemo(() => [...tasks, ...generatedTasks], [tasks, generatedTasks]);
 
   const filters = useMemo(
     () => ({
@@ -24,8 +21,8 @@ export default function TasksPage({ tasks, loading, error }) {
   );
 
   const visibleTasks = useMemo(
-    () => filterTasks(allTasks, filters),
-    [allTasks, filters]
+    () => filterTasks(tasks, filters),
+    [tasks, filters]
   );
 
   function updateFilters(patch) {
@@ -42,12 +39,6 @@ export default function TasksPage({ tasks, loading, error }) {
     setSearchParams({});
   }
 
-  function handleNewVariant() {
-  const nextId = allTasks.length ? Math.max(...allTasks.map((t) => t.id)) + 1 : 101;
-  const variant = makeHeatTask(nextId);
-  setGeneratedTasks((prev) => [...prev, variant]);
-  }
-
   return (
     <Panel id="tasks" title="Задачи">
       {loading && <Loader />}
@@ -58,8 +49,8 @@ export default function TasksPage({ tasks, loading, error }) {
             value={filters}
             onChange={updateFilters}
             onReset={resetFilters}
-            onNewVariant={handleNewVariant}
-            tasks={allTasks}
+            onNewVariant={onNewVariant}
+            tasks={tasks}
           />
           <TaskList tasks={visibleTasks} />
         </>

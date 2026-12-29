@@ -1,6 +1,8 @@
+import { useMemo, useState } from "react";
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import { useTasks } from "./hooks/useTasks";
 import { useTheme } from "./context/ThemeContext";
+import { makeHeatTask } from "./lib/tasks";
 import TasksPage from "./pages/TasksPage";
 import TaskPage from "./pages/TaskPage";
 import TestPage from "./pages/TestPage";
@@ -14,6 +16,20 @@ import MindMapPage from "./pages/MindMapPage";
 export default function App() {
   const { tasks, loading, error } = useTasks();
   const { theme, toggleTheme } = useTheme();
+  const [generatedTasks, setGeneratedTasks] = useState([]);
+
+  const allTasks = useMemo(
+    () => [...tasks, ...generatedTasks],
+    [tasks, generatedTasks]
+  );
+
+  function handleNewVariant() {
+    const nextId = allTasks.length
+      ? Math.max(...allTasks.map((t) => t.id)) + 1
+      : 101;
+    const variant = makeHeatTask(nextId);
+    setGeneratedTasks((prev) => [...prev, variant]);
+  }
 
   const navStyle = ({ isActive }) => ({
     fontWeight: isActive ? "700" : "400",
@@ -59,16 +75,24 @@ export default function App() {
         </div>
 
         <Routes>
-          <Route path="/" element={<TasksPage tasks={tasks} loading={loading} error={error} />} />
-          <Route path="/task/:id" element={<TaskPage tasks={tasks} loading={loading} error={error} />} />
-          <Route path="/test" element={<TestPage tasks={tasks} loading={loading} />} />
-          <Route path="/stats" element={<StatsPage tasks={tasks} loading={loading} />} />
+          <Route
+            path="/"
+            element={
+              <TasksPage
+                tasks={allTasks}
+                loading={loading}
+                error={error}
+                onNewVariant={handleNewVariant}
+              />
+            }
+          />
+          <Route path="/task/:id" element={<TaskPage tasks={allTasks} loading={loading} error={error} />} />
+          <Route path="/test" element={<TestPage tasks={allTasks} loading={loading} />} />
+          <Route path="/stats" element={<StatsPage tasks={allTasks} loading={loading} />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/poster" element={<PosterPage />} />
           <Route path="/mindmap" element={<MindMapPage />} />
           <Route path="*" element={<NotFoundPage />} />
-          
-
         </Routes>
       </main>
 
