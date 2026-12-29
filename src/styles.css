@@ -84,7 +84,11 @@ body {
   box-shadow: 0 6px 24px -12px rgba(0,0,0,.35);
 }
 .site-header a { color: #fff; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,.6); }
-.site-header a:hover { border-bottom-color: #fff; }
+.site-header a:hover { color: #fff; border-bottom-color: #fff; }
+.site-header a.active {
+  border-bottom: 2px solid #fff;
+  font-weight: 700;
+}
 .site-header nav ul {
   display: flex;
   gap: 1rem;
