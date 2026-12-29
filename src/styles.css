@@ -434,7 +434,26 @@ input::placeholder { color: #d6bfae; }
   .fb-row { grid-template-columns: 1fr; gap: .2rem; }
   .fb-row label { padding-top: 0; }
   .fb-row .note { grid-column: 1; }
+
+  /* Компактная шапка для телефона */
+  .site-header {
+    position: static; /* Не перекрывает экран при прокрутке */
+    padding: .7rem 1rem;
+    gap: .5rem;
+  }
+  .site-header nav ul {
+    gap: .4rem .8rem;
+    font-size: .88rem;
+  }
+  .masthead {
+    padding: .7rem 0;
+    margin-bottom: 1rem;
+  }
+  .masthead h1 {
+    font-size: 1.4rem;
+  }
 }
+
 
 /* ==========================================================
    Тёмная тема (лаба 7)
